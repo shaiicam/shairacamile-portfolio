@@ -10,7 +10,6 @@ export function SiteNav() {
     <header style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 16, padding: "26px 0 20px" }}>
       <Link to="/" style={{ display: "flex", alignItems: "baseline", gap: 12, textDecoration: "none" }}>
         <span className="pf-serif" style={{ fontSize: 26 }}>{site.name}</span>
-        <span className="pf-eb pf-muted pf-hide-sm" style={{ fontSize: 10 }}>Portfolio</span>
       </Link>
       <div style={{ display: "flex", alignItems: "center", gap: 28, flexWrap: "wrap" }}>
         <nav className="pf-hide-sm" style={{ display: "flex", gap: 28, fontSize: 14 }}>
