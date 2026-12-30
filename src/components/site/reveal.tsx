@@ -1,47 +1,50 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ElementType, type ReactNode } from "react";
 
-type RevealProps = {
-  children: ReactNode;
-  className?: string;
-  delay?: number;
-};
-
-/**
- * Fades + lifts its children into view once, when scrolled near.
- * The transition itself lives in src/styles.css (.reveal).
- */
-export function Reveal({ children, className = "", delay = 0 }: RevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+/** Fades + slides its children up the first time they scroll into view. */
+export function Reveal({
+  as: Tag = "div",
+  className = "",
+  children,
+  ...rest
+}: { as?: ElementType; className?: string; children: ReactNode } & Record<string, unknown>) {
+  const ref = useRef<HTMLElement | null>(null);
+  // Dev tools can inject their own ref prop; forward it without losing ours.
+  const { ref: outerRef, ...props } = rest as { ref?: unknown } & Record<string, unknown>;
+  const setRef = (node: HTMLElement | null) => {
+    ref.current = node;
+    if (typeof outerRef === "function") outerRef(node);
+    else if (outerRef && typeof outerRef === "object") (outerRef as { current: unknown }).current = node;
+  };
+  const [shown, setShown] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
+    if (!el || shown) return;
+    const inView = () => {
+      const r = el.getBoundingClientRect();
+      return r.top < window.innerHeight * 0.92 && r.bottom > 0;
+    };
+    // Already on screen (or no observer support): show straight away.
+    if (typeof IntersectionObserver === "undefined" || inView()) {
+      setShown(true);
+      return;
+    }
+    const io = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setVisible(true);
-            observer.disconnect();
-          }
+        if (entries.some((e) => e.isIntersecting)) {
+          setShown(true);
+          io.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -48px 0px" },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.05 },
     );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+    io.observe(el);
+    return () => io.disconnect();
+  }, [shown]);
 
   return (
-    <div
-      ref={ref}
-      data-visible={visible}
-      className={`reveal ${className}`}
-      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
-    >
+    <Tag {...props} ref={setRef} className={`pf-reveal${shown ? " pf-in" : ""} ${className}`}>
       {children}
-    </div>
+    </Tag>
   );
 }
