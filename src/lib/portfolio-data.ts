@@ -49,8 +49,8 @@ export const site = {
   bookAnchor: "/#book",
   socials: [
     { label: "LinkedIn", href: "#" },
-    { label: "GitHub", href: "#" },
-    { label: "Upwork", href: "#" },
+    { label: "GitHub", href: "https://github.com/shaiicam" },
+    { label: "Upwork", href: "https://www.upwork.com/freelancers/~016e87ee18be2f3282" },
   ],
   hero: {
     kicker: "Systems & Automation",

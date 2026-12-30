@@ -30,7 +30,7 @@ export function SiteFooter() {
     <footer style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 12, marginTop: 40, paddingTop: 24, borderTop: "1px solid var(--pf-line)" }}>
       <span className="pf-eb pf-muted" style={{ fontSize: 10, display: "flex", gap: 16 }}>
         {site.socials.map((s) => (
-          <a key={s.label} href={s.href} style={{ textDecoration: "none" }}>{s.label}</a>
+          <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>{s.label}</a>
         ))}
       </span>
       <span className="pf-eb pf-muted" style={{ fontSize: 10 }}>© {new Date().getFullYear()} {site.name} · {site.location}</span>
