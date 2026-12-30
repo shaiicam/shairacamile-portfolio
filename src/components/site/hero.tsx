@@ -102,7 +102,7 @@ function ProfileCard() {
             </div>
             <div style={{ padding: "22px 22px 18px", display: "flex", flexDirection: "column", gap: 10 }}>
               <span className="pf-serif" style={{ fontSize: 46, lineHeight: 0.95 }}>
-                Camile <em className="pf-em">Espiritu</em>
+                Shaira <em className="pf-em">Camile</em>
               </span>
               <span className="pf-eb pf-muted" style={{ fontSize: 10, lineHeight: 1.8 }}>{site.role} · {site.location}</span>
               <div style={{ marginTop: 6, paddingTop: 14, borderTop: "1px solid var(--pf-line)", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
