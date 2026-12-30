@@ -11,6 +11,13 @@ export default defineConfig({
   // Browser errors stay in the trusted parent-frame console-log flow;
   // do not expose the bridge collector on the public sandbox tunnel.
   devServerBridge: { errorCollector: false },
+  // Build a Cloudflare Worker outside AI Studio too (Cloudflare Workers Builds runs
+  // `npx wrangler deploy`, which reads the generated config in dist/server).
+  nitro: {
+    preset: "cloudflare-module",
+    output: { dir: "dist", serverDir: "dist/server", publicDir: "dist/client" },
+    cloudflare: { nodeCompat: true, deployConfig: true, wrangler: { name: "hero-showca-827a20a0" } },
+  },
   // Do not set server.hmr.timeout — Vite 8 deprecated those websocket fields
   // (use server.ws.*). Overlay/host/port are package-owned; default WS timeout is 30s.
   tanstackStart: {
