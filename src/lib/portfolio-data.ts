@@ -32,7 +32,7 @@ const Z: ProjectType = "Zapier build";
 const F: ProjectType = "Funnel design";
 
 export const site = {
-  name: "Camile Espiritu",
+  name: "Shaira Camile Espiritu",
   role: "AI Automation Specialist",
   location: "Philippines",
   email: "hello@shairacamile.com",

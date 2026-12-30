@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/site/contact-section";
 export const Route = createFileRoute("/projects")({
   head: () => ({
     meta: [
-      { title: "Projects | Camile Espiritu" },
+      { title: "Projects | Shaira Camile Espiritu" },
       { name: "description", content: "AI automations, multi-step Zaps and GoHighLevel funnels, with full documentation for each build." },
     ],
   }),

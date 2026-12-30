@@ -10,7 +10,7 @@ import { ContactSection } from "@/components/site/contact-section";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Camile Espiritu | AI Automation Specialist" },
+      { title: "Shaira Camile Espiritu | AI Automation Specialist" },
       { name: "description", content: "I build AI agents, workflow automation and CRM systems that help businesses reduce manual work and book more calls." },
     ],
   }),
