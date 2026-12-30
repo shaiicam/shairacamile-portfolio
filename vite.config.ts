@@ -16,7 +16,7 @@ export default defineConfig({
   nitro: {
     preset: "cloudflare-module",
     output: { dir: "dist", serverDir: "dist/server", publicDir: "dist/client" },
-    cloudflare: { nodeCompat: true, deployConfig: true, wrangler: { name: "hero-showca-827a20a0" } },
+    cloudflare: { nodeCompat: true, deployConfig: true, wrangler: { name: "shairacamile-portfolio" } },
   },
   // Do not set server.hmr.timeout — Vite 8 deprecated those websocket fields
   // (use server.ws.*). Overlay/host/port are package-owned; default WS timeout is 30s.
